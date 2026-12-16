@@ -75,6 +75,11 @@ describe("--json", () => {
     const r = await run(cmd, [...args, "--dir", dir, "--json"]);
     const doc = JSON.parse(r.out);
     expect(typeof doc).toBe("object");
+    // upgrade check exits 3 when the track has a newer image. The document stays ok.
+    if (cmd === "upgrade" && args[0] === "check" && r.code === 3 && doc.ok === true) {
+      expect(doc.delta === "newer" || doc.delta === "moved").toBe(true);
+      return;
+    }
     if (r.code === 0) expect(doc.ok === false).toBe(false);
     else {
       expect(doc).toMatchObject({ ok: false, exit: r.code });
