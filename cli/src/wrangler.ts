@@ -56,7 +56,7 @@ export const runProcess: Runner = (cmd, args, o = {}) =>
     });
   });
 
-export const WRANGLER_VERSION = "4.156.0";
+export const WRANGLER_VERSION = "4.174.0";
 
 /** Keeps wrangler and npx quiet: no banner, no colour, no update notice, errors only. Output is piped anyway. */
 export const QUIET_ENV: Record<string, string> = {

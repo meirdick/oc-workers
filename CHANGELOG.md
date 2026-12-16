@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.9
+
+- The CLI pins wrangler 4.174.0.
+
 ## 1.2.8
 
 - The Litestream pause at boot from 1.2.6 is removed. The backup starts before the gateway again, as in 1.2.5. Reason: in one case the backup copy of a boot did not pass its restore check.
